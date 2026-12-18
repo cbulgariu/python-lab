@@ -1,7 +1,7 @@
 import pytest
 
 from app.domain.value_objects.guests_count import GuestCount
-from app.domain.exceptions.booking_expcetions import InvalidBookingGuests
+from app.domain.exceptions.booking_exceptions import InvalidBookingGuests
 
 def test_guest_count_valid():
     guests = GuestCount(4)

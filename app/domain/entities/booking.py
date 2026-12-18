@@ -1,7 +1,7 @@
 from dataclasses import dataclass
 from uuid import UUID, uuid4
 from app.domain.enums.booking_status import BookingStatus
-from app.domain.exceptions.booking_expcetions import (
+from app.domain.exceptions.booking_exceptions import (
     BookingCannotBeCancelled, 
     BookingAlreadyCancelled,
     InvalidBookingGuests,

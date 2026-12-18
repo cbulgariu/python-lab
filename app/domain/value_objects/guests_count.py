@@ -1,5 +1,5 @@
 from dataclasses import dataclass
-from app.domain.exceptions.booking_expcetions import InvalidBookingGuests
+from app.domain.exceptions.booking_exceptions import InvalidBookingGuests
 
 @dataclass(frozen=True)
 class GuestCount:

@@ -1,21 +1,22 @@
-from app.domain.repositories.booking_repository import BookingRepository
-from app.domain.entities.booking import Booking
-
 from uuid import UUID
 
+from app.application.common.unit_of_work import UnitOfWork
+from app.domain.entities.booking import Booking
+
+
 class CancelBookingService:
-    def __init__(self, repository: BookingRepository):
-        self.repository = repository
+
+    def __init__(self, uow: UnitOfWork):
+        self.uow = uow
 
     def execute(self, booking_id: UUID) -> Booking:
-        booking = self.repository.get_by_id(booking_id)
 
-        if booking is None:
-            raise ValueError("Booking not found")
+        with self.uow as uow:
+            booking = uow.bookings.get_by_id(booking_id)
 
-        booking.cancel()
+            if booking is None:
+                raise ValueError("Booking not found")
 
-        return self.repository.save(booking)
+            booking.cancel()
 
-
-
+            return uow.bookings.save(booking)
