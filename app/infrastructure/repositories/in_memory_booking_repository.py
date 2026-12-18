@@ -1,7 +1,7 @@
 from uuid import UUID
 
 from app.domain.entities.booking import Booking
-from app.domain.repositories.booking_reporitory import BookingRepository
+from app.domain.repositories.booking_repository import BookingRepository
 from app.domain.enums.booking_status import BookingStatus
 
 class InMemoryBookingRepository(BookingRepository):
